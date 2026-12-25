@@ -1,6 +1,6 @@
 import request from "supertest";
 import { describe, test } from "vitest";
-import app from "../src/app.js";
+import app from "./src/app.js";
 
 describe("Authentication API", () => {
   test("Register without required fields", async () => {
