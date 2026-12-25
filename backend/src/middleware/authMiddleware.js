@@ -1,6 +1,6 @@
 import jwt from "jsonwebtoken";
 
-const auth = (req, res, next) => {
+const authMiddleware = (req, res, next) => {
   try {
     const token = req.cookies.token;
 
@@ -22,4 +22,4 @@ const auth = (req, res, next) => {
   }
 };
 
-export default auth;
+export default authMiddleware;
