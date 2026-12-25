@@ -1,6 +1,5 @@
 import pool from "../config/db.js";
-import { getReportStats } from "../utils/reportUtils.js";
-
+import { getReportStats, getDailyTrend } from "../utils/reportUtils.js";
 const monthlyReportController = async (req, res) => {
   try {
     const userId = req.user.id;
@@ -27,6 +26,7 @@ const monthlyReportController = async (req, res) => {
 
     // Fetch report statistics
     const stats = await getReportStats(userId, start_date, end_date);
+    const trend = await getDailyTrend(userId, start_date, end_date);
 
     return res.status(200).json({
       message:
@@ -37,6 +37,7 @@ const monthlyReportController = async (req, res) => {
       start_date,
       end_date,
       stats,
+      trend,
     });
   } catch (error) {
     console.error("Monthly report error:", error);

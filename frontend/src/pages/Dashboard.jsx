@@ -12,6 +12,8 @@ import {
   Sun,
   Moon,
 } from "lucide-react";
+import GlucoseChart from "../components/reports/GlucoseChart";
+import { prepareDailyChartData } from "../utils/chartUtils";
 
 import { useAuth } from "../context/AuthContext";
 import { getDailyReport } from "../api/reportApi";
@@ -77,7 +79,7 @@ const Dashboard = () => {
 
   const stats = report?.stats;
   const readings = report?.readings ?? [];
-
+  const chartData = prepareDailyChartData(readings);
   return (
     <div className="space-y-8">
       {/* Welcome section */}
@@ -185,6 +187,15 @@ const Dashboard = () => {
               icon={TrendingDown}
             />
           </section>
+
+          {/* Glucose trend chart */}
+          {readings.length > 0 && (
+            <GlucoseChart
+              data={chartData}
+              title="Daily glucose trend"
+              description="Glucose readings throughout the day"
+            />
+          )}
 
           {/* Daily readings */}
           <section

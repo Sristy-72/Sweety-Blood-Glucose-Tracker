@@ -7,6 +7,12 @@ import {
   getMTDReport,
   getMonthlyReport,
 } from "../api/reportApi";
+import GlucoseChart from "../components/reports/GlucoseChart";
+
+import {
+  prepareDailyChartData,
+  preparePeriodChartData,
+} from "../utils/chartUtils";
 
 import { getTodayDate, formatDate } from "../utils/dateUtils";
 
@@ -95,6 +101,14 @@ const Reports = () => {
   };
 
   const hasReadings = Number(report?.stats?.count ?? 0) > 0;
+  const chartData =
+    reportType === "daily"
+      ? prepareDailyChartData(report?.readings ?? [])
+      : preparePeriodChartData(
+          report?.trend ?? [],
+          report?.start_date,
+          report?.end_date,
+        );
 
   return (
     <div className="space-y-8">
@@ -182,6 +196,21 @@ const Reports = () => {
             {/* Statistics cards */}
             <ReportSummary stats={report.stats} />
 
+            {hasReadings && (
+              <GlucoseChart
+                data={chartData}
+                title={
+                  reportType === "daily"
+                    ? "Daily glucose trend"
+                    : "Daily average glucose"
+                }
+                description={
+                  reportType === "daily"
+                    ? "Glucose readings throughout the day"
+                    : "Average recorded glucose for each day in this period"
+                }
+              />
+            )}
             {/* Empty state or daily breakdown */}
             {!hasReadings ? (
               <div

@@ -1,5 +1,4 @@
-import { getReportStats } from "../utils/reportUtils.js";
-
+import { getReportStats, getDailyTrend } from "../utils/reportUtils.js";
 const mtdReportController = async (req, res) => {
   try {
     const userId = req.user.id;
@@ -10,6 +9,7 @@ const mtdReportController = async (req, res) => {
 
     const stats = await getReportStats(userId, startDate, endDate);
 
+    const trend = await getDailyTrend(userId, startDate, endDate);
     return res.status(200).json({
       message:
         stats.count === 0
@@ -19,6 +19,7 @@ const mtdReportController = async (req, res) => {
       start_date: startDate,
       end_date: endDate,
       stats,
+      trend,
     });
   } catch (error) {
     console.error("Month-to-date report error:", error);
