@@ -52,7 +52,7 @@ const loginController = async (req, res) => {
     // Store token in HTTP-only cookie
     res.cookie("token", token, {
       ...cookieOptions,
-      maxAge: 7 * 24 * 60 * 60 * 1000,
+      maxAge: 30 * 24 * 60 * 60 * 1000,
     });
 
     return res.status(200).json({
