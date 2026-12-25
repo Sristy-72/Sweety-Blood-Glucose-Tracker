@@ -14,3 +14,13 @@ export const getTodayDate = () => {
 
   return `${year}-${month}-${day}`;
 };
+export const formatDate = (date) => {
+  if (!date) return "";
+
+  return new Intl.DateTimeFormat("en-GB", {
+    day: "numeric",
+    month: "long",
+    year: "numeric",
+    timeZone: "UTC",
+  }).format(new Date(`${date}T00:00:00Z`));
+};
