@@ -11,7 +11,6 @@ const pool = new Pool({
   password: process.env.DB_PASSWORD,
   port: process.env.DB_PORT,
 });
-console.log("Database name:", process.env.DB_NAME);
 
 pool.on("connect", () => {
   console.log("connection pool established with Database");

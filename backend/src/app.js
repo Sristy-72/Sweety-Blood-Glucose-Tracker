@@ -4,6 +4,7 @@ import cors from "cors";
 import cookieParser from "cookie-parser";
 import authRoutes from "./routes/authRoutes.js";
 import readingRoutes from "./routes/readingRoutes.js";
+import reportRoutes from "./routes/reportRoutes.js";
 
 dotenv.config();
 
@@ -25,6 +26,9 @@ app.use("/api/auth", authRoutes);
 
 // readings routes
 app.use("/api/readings", readingRoutes);
+
+// report routes
+app.use("/api/reports", reportRoutes);
 
 app.get("/", (req, res) => {
   res.send("Sweety API is running");
