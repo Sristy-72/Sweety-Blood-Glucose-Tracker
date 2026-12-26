@@ -4,16 +4,22 @@ const { Pool, Client } = pkg; // we are not direcly importing from pfg because p
 import dotenv from "dotenv";
 dotenv.config();
 
-const pool = new Pool({
-  user: process.env.DB_USER,
-  host: process.env.DB_HOST,
-  database: process.env.DB_NAME,
-  password: process.env.DB_PASSWORD,
-  port: process.env.DB_PORT,
-});
+const pool = new Pool(
+  process.env.DATABASE_URL
+    ? {
+        connectionString: process.env.DATABASE_URL,
+      }
+    : {
+        user: process.env.DB_USER,
+        host: process.env.DB_HOST,
+        database: process.env.DB_NAME,
+        password: process.env.DB_PASSWORD,
+        port: Number(process.env.DB_PORT) || 5432,
+      },
+);
 
-pool.on("connect", () => {
-  console.log("connection pool established with Database");
+pool.on("error", (error) => {
+  console.error("Database error:", error.message);
 });
 
 export default pool;
