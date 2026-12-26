@@ -30,6 +30,14 @@ app.use("/api/readings", readingRoutes);
 // report routes
 app.use("/api/reports", reportRoutes);
 
+// Health check route
+app.get("/api/health", (req, res) => {
+  return res.status(200).json({
+    status: "ok",
+    message: "Sweety backend is running",
+  });
+});
+
 app.get("/", (req, res) => {
   res.send("Sweety API is running");
 });
